@@ -20,7 +20,9 @@ import AdminDocumentsForm from "./admin/documents/Form";
 export default App = () => {
   const AdminIndexRedirect = () => {
     return isLoggedIn()
-      ? <Navigate to="/admin/dashboard" replace/>
+      ? (
+        <Navigate to="/admin/dashboard" replace/>
+      )
       : <Navigate to="/admin/login" replace/>;
   };
 

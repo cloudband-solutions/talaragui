@@ -109,14 +109,14 @@ export default Sidebar = () => {
         <li>
           <div className="profile-details">
             <a href="#">
-              <div class="profile-content">
+              <div className="profile-content">
                 <img alt="profileImg" src={profile}/>
               </div>
-              <div class="name-job">
-                <div class="profile-name">
+              <div className="name-job">
+                <div className="profile-name">
                   username
                 </div>
-                <div class="job">
+                <div className="job">
                   JOB  
                 </div>
               </div>

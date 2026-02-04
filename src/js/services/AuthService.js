@@ -6,8 +6,8 @@ export const login = (args) => {
   return axios.post(
     `${API_BASE_URL}/login`,
     {
-      username: args.username,
-      password: args.password
+      email: args.email,
+      password:args.password
     },
     {
       headers: buildHeaders()

@@ -1,2 +1,5 @@
 @use "../../node_modules/bootstrap/scss/bootstrap.scss" as bootstrap;
 @use "./variables.scss" as variables;
+@use "./Login" as Login;
+@use "./Sidebar" as Sidebar;
+
