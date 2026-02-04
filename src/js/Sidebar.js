@@ -30,7 +30,7 @@ export default Sidebar = () => {
             <FontAwesomeIcon icon={faBars}/>
           </i>
           <span className="logo-name">
-            AD
+            TalaRAG
           </span>
         </div>
       </a>
