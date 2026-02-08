@@ -1,20 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
+import remarkGfm from "remark-gfm";
 import { generateRandomUUID } from "./helpers/AppHelper";
 
 const MAX_CONTEXT_MESSAGES = 8;
-const DEFAULT_DOCUMENT_TYPES = [
-  "national_budget",
-  "agency_budget",
-  "project_program",
-  "procurement_notice",
-  "audit_report",
-  "development_plan",
-  "local_budget",
-  "legislation_budget_related",
-  "circular_guideline",
-  "performance_report"
-];
-
 export default Home = () => {
   const [messages, setMessages] = useState([
     {
@@ -36,39 +26,34 @@ export default Home = () => {
   useEffect(() => {
     const loadConfig = async () => {
       try {
-        const response = await fetch("/document_types.json");
+        const response = await fetch(`${API_BASE_URL}/public/document_types`);
         if (!response.ok) {
           throw new Error("Config not found");
         }
         const data = await response.json();
-        const types = Array.isArray(data)
-          ? data
-          : Array.isArray(data?.document_types)
-            ? data.document_types
-            : DEFAULT_DOCUMENT_TYPES;
+        const types = Array.isArray(data?.document_types)
+          ? data.document_types
+          : Array.isArray(data)
+            ? data
+            : [];
         setDocumentTypeOptions(types);
-        const hasNationalBudget = types.includes("national_budget");
-        setSelectedDocumentTypes(
-          types.reduce(
-            (acc, type) => ({
-              ...acc,
-              [type]: hasNationalBudget ? type === "national_budget" : type === types[0]
-            }),
-            {}
-          )
-        );
+        if (types.length) {
+          const hasNationalBudget = types.includes("national_budget");
+          setSelectedDocumentTypes(
+            types.reduce(
+              (acc, type) => ({
+                ...acc,
+                [type]: hasNationalBudget ? type === "national_budget" : type === types[0]
+              }),
+              {}
+            )
+          );
+        } else {
+          setSelectedDocumentTypes({});
+        }
       } catch (err) {
-        setDocumentTypeOptions(DEFAULT_DOCUMENT_TYPES);
-        const hasNationalBudget = DEFAULT_DOCUMENT_TYPES.includes("national_budget");
-        setSelectedDocumentTypes(
-          DEFAULT_DOCUMENT_TYPES.reduce(
-            (acc, type) => ({
-              ...acc,
-              [type]: hasNationalBudget ? type === "national_budget" : type === DEFAULT_DOCUMENT_TYPES[0]
-            }),
-            {}
-          )
-        );
+        setDocumentTypeOptions([]);
+        setSelectedDocumentTypes({});
       } finally {
         setIsConfigLoading(false);
       }
@@ -242,7 +227,12 @@ export default Home = () => {
       <nav className="navbar navbar-expand-lg bg-white border-bottom">
         <div className="container">
           <span className="navbar-brand fw-semibold">TalaRAG Chat</span>
-          <span className="text-muted small">ChatGPT-style RAG assistant</span>
+          <div className="d-flex align-items-center gap-3">
+            <span className="text-muted small">ChatGPT-style RAG assistant</span>
+            <a className="text-decoration-none fw-semibold" href="/#/documents">
+              Documents
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -308,7 +298,35 @@ export default Home = () => {
                       }`}
                       style={{ maxWidth: "80%", whiteSpace: "pre-wrap" }}
                     >
-                      {message.content || (message.isStreaming ? "…" : "")}
+                      {message.content ? (
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm, remarkBreaks]}
+                          components={{
+                            table: ({ children }) => (
+                              <div className="table-responsive">
+                                <table className="table table-sm table-bordered mb-0">
+                                  {children}
+                                </table>
+                              </div>
+                            ),
+                            thead: ({ children }) => (
+                              <thead className="table-light">{children}</thead>
+                            ),
+                            th: ({ children }) => (
+                              <th className="small text-uppercase">{children}</th>
+                            ),
+                            pre: ({ children }) => (
+                              <pre className="bg-white border rounded-2 p-2 mb-0">
+                                {children}
+                              </pre>
+                            )
+                          }}
+                        >
+                          {message.content}
+                        </ReactMarkdown>
+                      ) : (
+                        message.isStreaming ? "…" : ""
+                      )}
                     </div>
                   </div>
                 );

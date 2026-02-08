@@ -125,6 +125,7 @@ export default DocumentsIndex = () => {
                 <tr>
                   <th scope="col">Name</th>
                   <th scope="col">Type</th>
+                  <th scope="col">Vectorized</th>
                   <th scope="col">Original File</th>
                   <th scope="col">Size</th>
                   <th scope="col" className="text-end">Actions</th>
@@ -133,7 +134,7 @@ export default DocumentsIndex = () => {
               <tbody>
                 {documents.length === 0 &&
                   <tr>
-                    <td colSpan="5" className="text-center text-muted">
+                    <td colSpan="6" className="text-center text-muted">
                       No documents found.
                     </td>
                   </tr>
@@ -142,6 +143,12 @@ export default DocumentsIndex = () => {
                   <tr key={`document-${document.id}`}>
                     <td>{document.name}</td>
                     <td>{document.document_type || "-"}</td>
+                    <td>
+                      {document.has_embeddings
+                        ? <span className="badge bg-success">Yes</span>
+                        : <span className="badge bg-secondary">No</span>
+                      }
+                    </td>
                     <td>{document.original_filename}</td>
                     <td>{formatSize(document.size_bytes)}</td>
                     <td className="text-end">

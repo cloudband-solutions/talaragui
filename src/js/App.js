@@ -16,6 +16,7 @@ import AdminUsersForm from "./admin/users/Form";
 import AdminDocumentsIndex from "./admin/documents/Index";
 import AdminDocumentsShow from "./admin/documents/Show";
 import AdminDocumentsForm from "./admin/documents/Form";
+import PublicDocumentsIndex from "./documents/PublicIndex";
 
 export default App = () => {
   const AdminIndexRedirect = () => {
@@ -38,6 +39,10 @@ export default App = () => {
         <Route
           path="/"
           element={<Home/>}
+        />
+        <Route
+          path="/documents"
+          element={<PublicDocumentsIndex/>}
         />
         <Route
           path="/admin"

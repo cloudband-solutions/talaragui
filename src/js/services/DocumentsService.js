@@ -25,6 +25,29 @@ export const listDocuments = (args = {}) => {
   );
 }
 
+export const listPublicDocuments = (args = {}) => {
+  const params = {};
+  if (args.page) {
+    params.page = args.page;
+  }
+  if (args.perPage) {
+    params.per_page = args.perPage;
+  }
+  if (args.query) {
+    params.query = args.query;
+  }
+  if (args.documentType) {
+    params.document_type = args.documentType;
+  }
+
+  return axios.get(
+    `${API_BASE_URL}/public/documents`,
+    {
+      params: params
+    }
+  );
+}
+
 export const getDocument = (documentId) => {
   return axios.get(
     `${API_BASE_URL}/documents/${documentId}`,
